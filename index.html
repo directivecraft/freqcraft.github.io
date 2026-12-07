@@ -203,9 +203,11 @@
       .spec:nth-child(-n+3) { border-bottom: 1px solid var(--rule); }
       .feat { grid-template-columns: 1fr; gap: 6px; }
     }
-    @media (max-width: 620px) {
-    }
-    @media (max-width: 460px) {
+    @media (max-width: 380px) {
+      .specs { grid-template-columns: repeat(2, 1fr); }
+      .spec:nth-child(odd) { border-left: 0; }
+      .spec:nth-child(even) { border-left: 1px solid var(--rule); }
+      .spec:nth-child(-n+4) { border-bottom: 1px solid var(--rule); }
     }
   </style>
 </head>
