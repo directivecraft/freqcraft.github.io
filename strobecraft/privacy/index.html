@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrobeCraft Privacy Policy | Directive Craft</title>
+  <meta name="description" content="No permissions. No internet. Nothing is collected. Settings and presets stay on this phone; cloud backup is off." />
+  <link rel="canonical" href="https://www.freqcraft.app/strobecraft/privacy/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/nav.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ground:#0A0A0F; --panel:#13131F; --panel-2:#191927; --rule:#1E1E32; --rule-lit:#2C2C48;
+      --lit:#00E5FF; --lit-dim:#00A3B8; --ghost:#3A3A5A; --live:#00E5FF; --alert:#FF6152;
+      --prose:#E8E8F0; --prose-dim:#7A7A9A;
+      --seg14:'DSEG14',ui-monospace,monospace;
+      --ui:'Hubot Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+      --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+      --wide:60rem; --pad:clamp(18px,5vw,40px);
+    }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body { background:var(--ground); color:var(--prose); font-family:var(--ui); font-size:16px; line-height:1.64; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    ::selection { background:var(--lit); color:#0A0A0F; }
+    :focus-visible { outline:2px solid var(--live); outline-offset:2px; }
+    * { scrollbar-color:var(--rule-lit) var(--ground); }
+    a { color:var(--live); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--live) 42%,transparent); transition:border-color .15s; }
+    a:hover { border-bottom-color:var(--live); }
+
+    .rack { max-width:var(--wide); margin:0 auto; border-left:1px solid var(--rule); border-right:1px solid var(--rule); }
+    .bay { padding:clamp(26px,4.5vw,44px) var(--pad); border-top:1px solid var(--rule); }
+    main.rack > .bay:first-child { border-top:0; }
+
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; padding:15px var(--pad); border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+    .brand { display:flex; align-items:baseline; gap:12px; border:0; }
+    .brand .mark { font-family:var(--ui); font-weight:700; font-size:1.12rem; letter-spacing:0.03em; color:var(--prose); }
+    .brand .mark b { color:var(--lit); }
+
+    h1 { font-family:var(--ui); font-size:clamp(1.9rem,5vw,2.8rem); font-weight:700; line-height:1.1; letter-spacing:-0.02em; color:var(--prose); margin-bottom:10px; }
+    .eff { font-family:var(--mono); font-size:0.8rem; color:var(--lit-dim); letter-spacing:0.02em; }
+    .lead { color:var(--prose-dim); font-size:1.05rem; max-width:56ch; margin-top:22px; padding-top:20px; border-top:1px solid var(--rule); }
+
+    .facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--rule-lit); background:var(--panel); }
+    .fact { padding:16px 14px; border-left:1px solid var(--rule); }
+    .fact:first-child { border-left:0; }
+    .fact .k { font-family:var(--ui); font-weight:600; font-size:0.74rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--lit-dim); }
+    .fact .v { font-family:var(--seg14); font-size:0.92rem; color:var(--lit); margin-top:9px; display:block; }
+    @media (max-width:560px) { .facts { grid-template-columns:repeat(2,minmax(0,1fr)); } .fact:nth-child(odd) { border-left:0; } .fact:nth-child(n+3) { border-top:1px solid var(--rule); } }
+
+    section.pol + section.pol { border-top:1px solid var(--rule); }
+    h2 { font-family:var(--ui); font-size:clamp(1.15rem,2.6vw,1.4rem); font-weight:700; letter-spacing:-0.01em; color:var(--prose); margin-bottom:14px; }
+    .pol p { max-width:56ch; margin-bottom:14px; color:var(--prose-dim); }
+    .pol p:last-child { margin-bottom:0; }
+    .claims { list-style:none; counter-reset:c; }
+    .claims li { counter-increment:c; border-left:1px solid var(--rule-lit); padding:4px 0 4px 16px; margin-bottom:14px; max-width:56ch; color:var(--prose-dim); }
+    .claims li:last-child { margin-bottom:0; }
+    .claims li::before { content:counter(c) "."; display:block; font-family:var(--mono); font-size:0.82rem; color:var(--lit-dim); margin-bottom:2px; }
+
+    .foot { padding:26px var(--pad); display:flex; flex-wrap:wrap; gap:16px 28px; justify-content:space-between; align-items:baseline; border-top:1px solid var(--rule); }
+    .foot .fm { font-family:var(--ui); font-weight:700; font-size:0.88rem; color:var(--prose-dim); }
+    .foot .fm b { color:var(--lit-dim); }
+    .foot nav { display:flex; flex-wrap:wrap; gap:10px 20px; }
+    .foot nav a { font-family:var(--ui); font-weight:600; font-size:0.8rem; color:var(--lit-dim); border:0; }
+    .foot nav a:hover { color:var(--lit); }
+    .legal { padding:16px var(--pad) 18px; border-top:1px solid var(--rule); color:var(--prose-dim); font-size:0.82rem; line-height:1.6; max-width:56ch; }
+    .ns { padding:14px var(--pad) 30px; border-top:1px solid var(--rule); font-family:var(--ui); font-weight:600; font-size:0.78rem; color:var(--lit-dim); }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+
+  <header class="rack">
+    <div class="topbar">
+      <a class="brand" href="/"><span class="mark">Freq<b>Craft</b></span></a>
+      <!-- NAV:HEADER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <span class="here" aria-current="page">Privacy</span>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:HEADER END -->
+    </div>
+  </header>
+
+  <main class="rack">
+    <section class="bay">
+      <h1>StrobeCraft Privacy Policy</h1>
+      <p class="eff">DC-005-P</p>
+      <p class="eff">Effective 2026-12-10 &nbsp;·&nbsp; Directive Craft LLC</p>
+      <p class="lead">No permissions. No internet. Nothing is collected. Settings and presets stay on this phone; cloud backup is off. A run log is made only when you tap Export, and it is saved to your Downloads folder.</p>
+    </section>
+
+    <div class="bay" style="padding-top:0;border-top:0;">
+      <div class="facts" aria-label="Privacy facts">
+        <div class="fact"><span class="k">Permissions</span><span class="v">NONE</span></div>
+        <div class="fact"><span class="k">Internet</span><span class="v">NONE</span></div>
+        <div class="fact"><span class="k">Data collected</span><span class="v">NONE</span></div>
+        <div class="fact"><span class="k">Cloud backup</span><span class="v">OFF</span></div>
+      </div>
+    </div>
+
+    <section class="bay pol">
+      <ol class="claims">
+        <li>StrobeCraft collects no data, shares no data, and has no account, ads or analytics.</li>
+        <li>It requests no permissions at all.</li>
+        <li>It has no internet permission, so it cannot send anything off the phone.</li>
+        <li>Cloud backup and phone-to-phone transfer are off. Settings and presets stay on the phone and are removed when you uninstall the app.</li>
+        <li>A run log is made only when you tap Export. It is saved to your Downloads folder and contains the run&rsquo;s timing numbers, its settings, the phone model and the Android version. It stays there after uninstall until you delete it.</li>
+        <li>The torch is controlled through Android&rsquo;s torch control, which needs no camera permission; the camera is never opened.</li>
+      </ol>
+    </section>
+
+    <section class="bay pol">
+      <h2>Changes to this policy</h2>
+      <p>If this policy is updated, the new version will be posted at this URL with a revised effective date.</p>
+    </section>
+
+    <section class="bay pol">
+      <h2>Contact</h2>
+      <p>Questions about this privacy policy can be directed to the <a href="/support/">FreqCraft support page</a> or by email to the address listed there.</p>
+    </section>
+  </main>
+
+  <footer class="rack">
+    <div class="foot">
+      <span class="fm">Strobe<b>Craft</b> &nbsp;·&nbsp; by Directive Craft LLC</span>
+      <!-- NAV:FOOTER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/">Home</a>
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <span class="here" aria-current="page">Privacy</span>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:FOOTER END -->
+    </div>
+    <p class="legal">
+      StrobeCraft makes flashing light and is not a medical device. Flashing light can trigger
+      seizures in people with photosensitive epilepsy: do not use it if you or anyone who can see
+      the light has epilepsy or has had a seizure. Stop at once if anyone feels unwell.
+    </p>
+    <p class="ns">No analytics · No cookies · No tracking on this page</p>
+  </footer>
+
+</body>
+</html>

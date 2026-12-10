@@ -16,6 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/nav.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -219,14 +220,28 @@
         <span class="mark">Freq<b>Craft</b></span>
         <span class="st">On Google Play</span>
       </a>
-      <nav class="topnav">
-        <a href="/story/">Story</a>
-        <a href="/protocol/">Protocol</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/alternatives/brainwave-generator">BWGen</a>
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
-      </nav>
+      <!-- NAV:HEADER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:HEADER END -->
     </div>
   </header>
 
@@ -339,18 +354,38 @@
         <a href="/story/">story of why this exists</a>.
       </p>
     </section>
+
+    <section class="bay">
+      <h2 class="lit">StrobeCraft</h2>
+      <p class="cite">FreqCraft&rsquo;s light channel: a precision torch strobe to 40 Hz, every flash counted on screen. Light only.</p>
+      <p class="xref"><a href="/strobecraft/">StrobeCraft &rsaquo;</a></p>
+    </section>
   </main>
 
   <footer class="rack">
     <div class="foot">
       <span class="fm">Freq<b>Craft</b> &nbsp;·&nbsp; by Directive Craft LLC</span>
-      <nav>
-        <a href="/story/">Story</a>
-        <a href="/protocol/">Protocol</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/alternatives/brainwave-generator">BWGen</a>
-      </nav>
+      <!-- NAV:FOOTER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:FOOTER END -->
       <a class="badge" href="https://www.saashub.com/freqcraft-app" target="_blank" rel="noopener" aria-label="FreqCraft on SaaSHub — Approved">
         <img src="assets/saashub-approved.png" alt="FreqCraft on SaaSHub — Approved" width="150" height="50" style="max-width:150px;height:auto;" />
       </a>

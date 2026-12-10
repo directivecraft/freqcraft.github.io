@@ -1,0 +1,31 @@
+/* Two-row nav (FreqCraft / StrobeCraft). Markup is written by tools/nav.py.
+   Link look = the old .topnav / .foot nav; this adds the row label and the second row. */
+header .topbar { align-items: flex-start; }
+.navrows { display: flex; flex-direction: column; min-width: 0; }
+.navrow { display: flex; align-items: baseline; gap: 6px 18px; min-width: 0; }
+.navrow + .navrow { border-top: 1px solid var(--rule); margin-top: 9px; padding-top: 9px; }
+.navlabel {
+  flex: 0 0 7.2rem;
+  font-family: var(--ui); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--prose-dim); white-space: nowrap;
+}
+.navlinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; min-width: 0; }
+.navrow a { font-family: var(--ui); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.02em; color: var(--lit-dim); border: 0; }
+.navrow a:hover { color: var(--lit); }
+.navrow a.play { color: var(--live); }
+.navrow .here {
+  font-family: var(--ui); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.02em;
+  color: var(--prose); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+footer .navrow { gap: 6px 18px; }
+footer .navrow a, footer .navrow .here { font-size: 0.8rem; }
+footer .navlinks { gap: 8px 20px; }
+
+@media (max-width: 720px) {
+  header .topbar .navrows { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .navrow { flex-wrap: wrap; gap: 4px 18px; }
+  .navlabel { flex-basis: 100%; }
+  .navlinks { gap: 6px 18px; }
+}
