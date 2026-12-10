@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrobeCraft - precision torch strobe | Directive Craft</title>
+  <meta name="description" content="Precision torch strobe to 40 Hz. Every flash counted on screen. No permissions, no internet, no data collected." />
+  <link rel="canonical" href="https://www.freqcraft.app/strobecraft/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/nav.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ground:    #0A0A0F;
+      --panel:     #13131F;
+      --panel-2:   #191927;
+      --rule:      #1E1E32;
+      --rule-lit:  #2C2C48;
+      --lit:       #00E5FF;
+      --lit-dim:   #00A3B8;
+      --ghost:     #3A3A5A;
+      --live:      #00E5FF;
+      --alert:     #FF6152;
+      --prose:     #E8E8F0;
+      --prose-dim: #7A7A9A;
+
+      --seg7:  'DSEG7', ui-monospace, monospace;
+      --ui:    'Hubot Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --mono:  ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+      --wide: 60rem;
+      --pad: clamp(18px, 5vw, 40px);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--ground);
+      color: var(--prose);
+      font-family: var(--ui);
+      font-size: 16px;
+      line-height: 1.62;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--lit); color: #0A0A0F; }
+    :focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+    * { scrollbar-color: var(--rule-lit) var(--ground); }
+
+    a { color: var(--live); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--live) 42%, transparent); transition: border-color 0.15s; }
+    a:hover { border-bottom-color: var(--live); }
+
+    .lit {
+      font-family: var(--ui); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--lit); line-height: 1.3;
+    }
+
+    /* ── SHELL ──────────────────────────────────────── */
+    .rack { max-width: var(--wide); margin: 0 auto; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+    .bay { padding: clamp(30px, 5vw, 52px) var(--pad); border-top: 1px solid var(--rule); }
+    main.rack > .bay:first-child { border-top: 0; }
+
+    /* ── HEADER ─────────────────────────────────────── */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px 24px; padding: 15px var(--pad); border-bottom: 1px solid var(--rule); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; border: 0; }
+    .brand .mark { font-family: var(--ui); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.03em; color: var(--prose); }
+    .brand .mark b { color: var(--lit); }
+
+    /* ── HERO ───────────────────────────────────────── */
+    h1 {
+      font-family: var(--ui); font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.02em; color: var(--prose);
+      max-width: 16ch; margin-bottom: 20px; text-wrap: balance;
+    }
+    h1 em { font-style: normal; color: var(--lit); }
+    .hero-sub { color: var(--prose-dim); max-width: 56ch; margin-bottom: 30px; font-size: 1.02rem; }
+
+    /* ── WARNING ────────────────────────────────────── */
+    .warn {
+      border: 1px solid var(--alert); border-left-width: 3px; background: var(--panel);
+      padding: 18px 20px; color: var(--prose); max-width: 62ch; font-size: 0.98rem;
+    }
+    .warn strong { color: var(--alert); font-weight: 700; }
+
+    /* ── SECTIONS ───────────────────────────────────── */
+    h2 { font-family: var(--ui); font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; color: var(--prose); margin-bottom: 6px; }
+    .bay > .lit { display: block; margin-bottom: 20px; }
+    .does { list-style: none; }
+    .does li { padding: 14px 0 14px 18px; border-top: 1px solid var(--rule); color: var(--prose-dim); max-width: 64ch; position: relative; }
+    .does li:first-child { border-top: 0; }
+    .does li::before { content: ""; position: absolute; left: 0; top: 1.45em; width: 6px; height: 6px; background: var(--lit); }
+
+    .runs { margin-top: 4px; border: 1px solid var(--rule-lit); background: var(--panel); }
+    .runs table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .runs caption { text-align: left; caption-side: top; padding: 12px 14px; font-family: var(--ui); font-weight: 600; font-size: 0.82rem; color: var(--lit-dim); border-bottom: 1px solid var(--rule); }
+    .runs td { padding: 11px 14px; border-top: 1px solid var(--rule); color: var(--prose); vertical-align: top; }
+    .runs tr:first-child td { border-top: 0; }
+    .runs td.n { font-family: var(--mono); color: var(--lit); white-space: nowrap; text-align: right; }
+    .runs-note { color: var(--prose-dim); max-width: 60ch; margin-top: 14px; font-size: 0.94rem; }
+    @media (max-width: 480px) {
+      .runs tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+      .runs tr:first-child { border-top: 0; }
+      .runs td { border-top: 0; }
+      .runs td:first-child { grid-column: 1 / -1; padding-bottom: 2px; }
+      .runs td.n { text-align: left; padding-top: 2px; }
+    }
+
+    .para { color: var(--prose-dim); max-width: 56ch; }
+    .para a { font-weight: 600; }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    .foot { padding: 28px var(--pad); display: flex; flex-wrap: wrap; gap: 20px 32px; justify-content: space-between; align-items: flex-start; border-top: 1px solid var(--rule); }
+    .foot .fm { font-family: var(--ui); font-weight: 700; font-size: 0.92rem; color: var(--prose-dim); }
+    .foot .fm b { color: var(--lit-dim); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    .foot nav a { font-family: var(--ui); font-weight: 600; font-size: 0.82rem; color: var(--lit-dim); letter-spacing: 0.01em; border: 0; }
+    .foot nav a:hover { color: var(--lit); }
+    .legal { padding: 16px var(--pad) 18px; border-top: 1px solid var(--rule); color: var(--prose-dim); font-size: 0.82rem; line-height: 1.6; max-width: 56ch; }
+    .ns { padding: 0 var(--pad) 28px; font-family: var(--ui); font-weight: 600; font-size: 0.8rem; color: var(--lit-dim); letter-spacing: 0.01em; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <header class="rack">
+    <div class="topbar">
+      <a class="brand" href="/"><span class="mark">Freq<b>Craft</b></span></a>
+      <!-- NAV:HEADER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <span class="here" aria-current="page">StrobeCraft</span>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:HEADER END -->
+    </div>
+  </header>
+
+  <main class="rack">
+
+    <section class="bay">
+      <h1>StrobeCraft. <em>A precision torch strobe.</em></h1>
+      <p class="hero-sub">Light only. Every flash counted on screen.</p>
+      <p class="warn" role="note"><strong>Warning:</strong> this app produces flashing light. Flashing light can trigger seizures in people with photosensitive epilepsy. Do not use it if you or anyone who can see the light has epilepsy or has had a seizure. Stop at once if anyone feels unwell.</p>
+    </section>
+
+    <section class="bay">
+      <h2 class="lit">What it does</h2>
+      <ul class="does">
+        <li>Torch strobe from 0.50 to 40.00 Hz, typed to 0.01 Hz.</li>
+        <li>Every flash counted on screen: measured rate, missed flashes, and how much of each cycle the light was really on.</li>
+        <li>Linear ramp from one rate to another over 1 to 120 minutes; tap tempo; session timer.</li>
+        <li>Stroboscope: enter RPM, x2, /2, fine nudge, and a divider up to &divide;8 so fast machines stay inside the torch&rsquo;s clean range (to 19,200 RPM).</li>
+        <li>Patterns: up to 32 on/off steps, looped or as a burst of up to 9,999.</li>
+        <li>Screen flash in 8 colours up to 25 Hz, locked to your display&rsquo;s frames, with the frame error shown.</li>
+        <li>Export every run as a CSV to your Downloads folder. No permission needed.</li>
+      </ul>
+    </section>
+
+    <section class="bay">
+      <h2 class="lit">Measured, not promised</h2>
+      <div class="runs">
+        <table>
+          <caption>Tested at 40 Hz, 60 seconds, on the phones we test</caption>
+          <tbody>
+            <tr><td>moto g 2025 (Android 16)</td><td class="n">2,407 flashes</td><td class="n">0 missed</td></tr>
+            <tr><td>moto g7 power (Android 10)</td><td class="n">2,422 flashes</td><td class="n">7 missed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="runs-note">The g7 power&rsquo;s torch takes up to 28 ms to switch, longer than half of a 40 Hz cycle, so a few flashes cannot land; StrobeCraft skips them and counts them on screen. Results on other phones depend on their torch hardware.</p>
+    </section>
+
+    <section class="bay">
+      <h2 class="lit">Privacy</h2>
+      <p class="para">No permissions. No internet. No ads. No data collected. No account. &nbsp;<a href="/strobecraft/privacy/">StrobeCraft privacy</a></p>
+    </section>
+
+    <section class="bay">
+      <h2 class="lit">Sound</h2>
+      <p class="para">Want sound with it? <a href="/">FreqCraft</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rack">
+    <div class="foot">
+      <span class="fm">Strobe<b>Craft</b> &nbsp;·&nbsp; by Directive Craft LLC</span>
+      <!-- NAV:FOOTER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/">Home</a>
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/alternatives/brainwave-generator">BWGen</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <span class="here" aria-current="page">StrobeCraft</span>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:FOOTER END -->
+    </div>
+    <p class="legal">
+      StrobeCraft makes flashing light and is not a medical device. Flashing light can trigger
+      seizures in people with photosensitive epilepsy: do not use it if you or anyone who can see
+      the light has epilepsy or has had a seizure. Stop at once if anyone feels unwell.
+    </p>
+    <p class="ns">No analytics · No cookies · No tracking on this page</p>
+  </footer>
+
+</body>
+</html>

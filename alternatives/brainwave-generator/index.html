@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/nav.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -106,14 +107,28 @@
   <header class="rack">
     <div class="topbar">
       <a class="brand" href="/"><span class="mark">Freq<b>Craft</b></span></a>
-      <nav class="topnav">
-        <a href="/">Home</a>
-        <a href="/story/">Story</a>
-        <a href="/protocol/">Protocol</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
-      </nav>
+      <!-- NAV:HEADER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <span class="here" aria-current="page">BWGen</span>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:HEADER END -->
     </div>
   </header>
 
@@ -219,13 +234,28 @@
   <footer class="rack">
     <div class="foot">
       <span class="fm">Freq<b>Craft</b> &nbsp;·&nbsp; by Directive Craft LLC</span>
-      <nav>
-        <a href="/">Home</a>
-        <a href="/story/">Story</a>
-        <a href="/protocol/">Protocol</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
-      </nav>
+      <!-- NAV:FOOTER START -->
+      <div class="navrows">
+        <nav class="navrow" aria-label="FreqCraft pages">
+          <span class="navlabel">FreqCraft</span>
+          <span class="navlinks">
+            <a href="/">Home</a>
+            <a href="/story/">Story</a>
+            <a href="/protocol/">Protocol</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <span class="here" aria-current="page">BWGen</span>
+          </span>
+        </nav>
+        <nav class="navrow" aria-label="StrobeCraft pages">
+          <span class="navlabel">StrobeCraft</span>
+          <span class="navlinks">
+            <a href="/strobecraft/">StrobeCraft</a>
+            <a href="/strobecraft/privacy/">Privacy</a>
+          </span>
+        </nav>
+      </div>
+      <!-- NAV:FOOTER END -->
     </div>
     <p class="legal">
       BrainWave Generator is &copy; 1998&ndash;2005 Noromaa Solutions. AudioStrobe is a trademark of

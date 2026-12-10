@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="stylesheet" href="/assets/fonts.css" />
+<link rel="stylesheet" href="/assets/nav.css" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -90,14 +91,28 @@
 <header class="rack topbar-wrap">
   <div class="topbar">
     <a class="brand" href="/"><span class="mark">Freq<b>Craft</b></span></a>
-    <nav class="topnav">
-      <a href="/">Home</a>
-      <a href="/story/">Story</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/alternatives/brainwave-generator">BWGen</a>
-      <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
-    </nav>
+    <!-- NAV:HEADER START -->
+    <div class="navrows">
+      <nav class="navrow" aria-label="FreqCraft pages">
+        <span class="navlabel">FreqCraft</span>
+        <span class="navlinks">
+          <a href="/story/">Story</a>
+          <span class="here" aria-current="page">Protocol</span>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/alternatives/brainwave-generator">BWGen</a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
+        </span>
+      </nav>
+      <nav class="navrow" aria-label="StrobeCraft pages">
+        <span class="navlabel">StrobeCraft</span>
+        <span class="navlinks">
+          <a href="/strobecraft/">StrobeCraft</a>
+          <a href="/strobecraft/privacy/">Privacy</a>
+        </span>
+      </nav>
+    </div>
+    <!-- NAV:HEADER END -->
   </div>
 </header>
 
@@ -218,13 +233,28 @@
   <p><strong>An Open Protocol for Testing Auditory Entrainment</strong>, version 1.0. Published by Directive Craft LLC alongside <a href="/">FreqCraft</a>.</p>
   <p>This page collects nothing. No analytics, no cookies, no tracking, no sign-up, no email required to read or use any of it.</p>
   <p class="small">Version 1.0 &middot; corrections and improvements welcome via <a href="/support/">support</a>.</p>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/story/">Story</a>
-    <a href="/support/">Support</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/alternatives/brainwave-generator">BWGen</a>
-  </nav>
+  <!-- NAV:FOOTER START -->
+  <div class="navrows">
+    <nav class="navrow" aria-label="FreqCraft pages">
+      <span class="navlabel">FreqCraft</span>
+      <span class="navlinks">
+        <a href="/">Home</a>
+        <a href="/story/">Story</a>
+        <span class="here" aria-current="page">Protocol</span>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/alternatives/brainwave-generator">BWGen</a>
+      </span>
+    </nav>
+    <nav class="navrow" aria-label="StrobeCraft pages">
+      <span class="navlabel">StrobeCraft</span>
+      <span class="navlinks">
+        <a href="/strobecraft/">StrobeCraft</a>
+        <a href="/strobecraft/privacy/">Privacy</a>
+      </span>
+    </nav>
+  </div>
+  <!-- NAV:FOOTER END -->
 </footer>
 
 </body>
