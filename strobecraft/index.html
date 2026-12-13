@@ -89,6 +89,14 @@
       border: 1px solid var(--alert); border-left-width: 3px; background: var(--panel);
       padding: 18px 20px; color: var(--prose); max-width: 62ch; font-size: 0.98rem;
     }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--ui); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--live); background: var(--panel); border: 1px solid var(--live); padding: 14px 24px; text-decoration: none; margin-top: 26px;
+    }
+    .cta:hover { background: color-mix(in srgb, var(--live) 12%, var(--panel)); }
+    .cta .arr { transition: transform 0.15s; }
+    .cta:hover .arr { transform: translateX(3px); }
     .warn strong { color: var(--alert); font-weight: 700; }
 
     /* ── SECTIONS ───────────────────────────────────── */
@@ -153,6 +161,7 @@
           <span class="navlinks">
             <span class="here" aria-current="page">StrobeCraft</span>
             <a href="/strobecraft/privacy/">Privacy</a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.directivecraft.strobecraft" target="_blank" rel="noopener noreferrer">Get it &rsaquo;</a>
           </span>
         </nav>
       </div>
@@ -166,6 +175,9 @@
       <h1>StrobeCraft. <em>A precision torch strobe.</em></h1>
       <p class="hero-sub">Light only. Every flash counted on screen.</p>
       <p class="warn" role="note"><strong>Warning:</strong> this app produces flashing light. Flashing light can trigger seizures in people with photosensitive epilepsy. Do not use it if you or anyone who can see the light has epilepsy or has had a seizure. Stop at once if anyone feels unwell.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.directivecraft.strobecraft" target="_blank" rel="noopener noreferrer">
+        <span>Get it on Google Play</span><span class="arr">&rarr;</span>
+      </a>
     </section>
 
     <section class="bay">

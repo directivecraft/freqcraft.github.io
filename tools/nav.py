@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Turn on the day StrobeCraft's Play listing is live (spec section 14).
-STROBECRAFT_PLAY_LIVE = False
+STROBECRAFT_PLAY_LIVE = True
 
 FREQCRAFT_PLAY = "https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft"
 STROBECRAFT_PLAY = "https://play.google.com/store/apps/details?id=com.directivecraft.strobecraft"
