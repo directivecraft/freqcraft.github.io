@@ -107,21 +107,6 @@
     .does li:first-child { border-top: 0; }
     .does li::before { content: ""; position: absolute; left: 0; top: 1.45em; width: 6px; height: 6px; background: var(--lit); }
 
-    .runs { margin-top: 4px; border: 1px solid var(--rule-lit); background: var(--panel); }
-    .runs table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    .runs caption { text-align: left; caption-side: top; padding: 12px 14px; font-family: var(--ui); font-weight: 600; font-size: 0.82rem; color: var(--lit-dim); border-bottom: 1px solid var(--rule); }
-    .runs td { padding: 11px 14px; border-top: 1px solid var(--rule); color: var(--prose); vertical-align: top; }
-    .runs tr:first-child td { border-top: 0; }
-    .runs td.n { font-family: var(--mono); color: var(--lit); white-space: nowrap; text-align: right; }
-    .runs-note { color: var(--prose-dim); max-width: 60ch; margin-top: 14px; font-size: 0.94rem; }
-    @media (max-width: 480px) {
-      .runs tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
-      .runs tr:first-child { border-top: 0; }
-      .runs td { border-top: 0; }
-      .runs td:first-child { grid-column: 1 / -1; padding-bottom: 2px; }
-      .runs td.n { text-align: left; padding-top: 2px; }
-    }
-
     .para { color: var(--prose-dim); max-width: 56ch; }
     .para a { font-weight: 600; }
 
@@ -193,19 +178,6 @@
       </ul>
     </section>
 
-    <section class="bay">
-      <h2 class="lit">Measured, not promised</h2>
-      <div class="runs">
-        <table>
-          <caption>Tested at 40 Hz, 60 seconds, on the phones we test</caption>
-          <tbody>
-            <tr><td>moto g 2025 (Android 16)</td><td class="n">2407 flashes</td><td class="n">0 missed</td></tr>
-            <tr><td>moto g7 power (Android 10)</td><td class="n">2422 flashes</td><td class="n">7 missed</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="runs-note">The g7 power&rsquo;s torch takes up to 28 ms to switch, longer than half of a 40 Hz cycle, so a few flashes cannot land; StrobeCraft skips them and counts them on screen. Results on other phones depend on their torch hardware.</p>
-    </section>
 
     <section class="bay">
       <h2 class="lit">Privacy</h2>
